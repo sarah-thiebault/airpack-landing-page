@@ -5,8 +5,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-geist-sans), 'Geist Fallback';
+  --font-inter: 'Inter', 'Inter Fallback';
+  --font-heading: var(--font-inter);
+  --font-sans: var(--font-inter), 'Inter Fallback';
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -49,6 +50,14 @@
 }
 
 :root {
+  --cream: #F5F2EC;
+  --warm: #EDE9E0;
+  --ink: #1A1815;
+  --muted: #6B6760;
+  --red: #C8201A;
+  --border: #D8D4CC;
+  --navy: #1E2D4A;
+  --khaki: #7A8C5E;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -123,8 +132,115 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
   }
   html {
     @apply font-sans;
   }
+}
+
+/* ═════════════════════════════════════════════════════════════════
+   AIRPACK CUSTOM STYLES
+════════════════════════════════════════════════════════════════════ */
+
+.divider {
+  height: 1px;
+  background: var(--border);
+}
+
+.section-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.btn-primary {
+  padding: 0.7rem 1.6rem;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+  opacity: 0.8;
+}
+
+.btn-outline {
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+  display: inline-block;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+}
+
+.btn-red {
+  padding: 0.7rem 1.6rem;
+  background: var(--red);
+  color: #fff;
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-red:hover {
+  opacity: 0.85;
+}
+
+.btn-white {
+  padding: 0.7rem 1.6rem;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-white:hover {
+  opacity: 0.88;
+}
+
+.btn-ghost {
+  padding: 0.7rem 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  display: inline-block;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
 }
