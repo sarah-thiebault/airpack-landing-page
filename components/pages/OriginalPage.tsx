@@ -21,7 +21,6 @@ export default function OriginalPage() {
             </p>
             <div className="flex gap-3 flex-wrap justify-center md:justify-start">
               <button className="btn-primary text-sm md:text-base">Shop AirPack Original</button>
-              <button className="btn-outline text-sm md:text-base">See the colors</button>
             </div>
           </div>
 
