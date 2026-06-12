@@ -24,7 +24,7 @@ export default function Header({
     <header className="bg-black text-white px-4 py-12 md:px-20 md:py-20 relative overflow-hidden">
       <div className="max-w-6xl mx-auto">
         <p className="text-xs md:text-sm tracking-widest uppercase text-white/70 mb-4">{tag}</p>
-        <h1 className="text-4xl md:text-5xl font-light leading-tight -tracking-wide mb-3 text-white">
+        <h1 className="text-4xl md:text-5xl font-light leading-tight -tracking-wide mb-3 text-white text-left">
           {headline}
         </h1>
         <p className="text-lg md:text-xl font-italic text-white/85 border-l-2 border-white/30 pl-3 mb-6">
