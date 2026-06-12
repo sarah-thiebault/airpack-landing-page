@@ -2,6 +2,9 @@
 
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
+import { useLocale, useTranslations } from 'next-intl'
+import { usePathname } from 'next/navigation'
 
 interface NavigationProps {
   currentPage: string
@@ -9,6 +12,15 @@ interface NavigationProps {
 }
 
 export default function Navigation({ currentPage, onPageChange }: NavigationProps) {
+  const locale = useLocale()
+  const pathname = usePathname()
+  const t = useTranslations('nav')
+
+  const getLocaleLink = (newLocale: string) => {
+    const pathWithoutLocale = pathname.replace(/^\/(en|fr)/, '')
+    return `/${newLocale}${pathWithoutLocale || ''}`
+  }
+
   return (
     <nav className="fixed top-0 w-full z-50 backdrop-blur" style={{ background: 'rgba(245, 242, 236, 0.95)', borderBottom: '1px solid var(--border)' }}>
       <div className="flex justify-between items-center px-4 md:px-8 py-3 gap-4">
@@ -34,7 +46,7 @@ export default function Navigation({ currentPage, onPageChange }: NavigationProp
             }`}
             style={currentPage === 'original' ? { background: 'var(--ink)', color: 'var(--cream)' } : {}}
           >
-            Original
+            {t('original')}
           </button>
           <button
             onClick={() => onPageChange('collective')}
@@ -45,8 +57,29 @@ export default function Navigation({ currentPage, onPageChange }: NavigationProp
             }`}
             style={currentPage === 'collective' ? { background: 'var(--ink)', color: 'var(--cream)' } : {}}
           >
-            Collective
+            {t('collective')}
           </button>
+        </div>
+
+        {/* Language Switcher */}
+        <div className="hidden md:flex gap-1 items-center">
+          {locale === 'en' ? (
+            <>
+              <span className="text-xs md:text-sm font-medium text-ink">EN</span>
+              <span className="text-xs text-muted">/</span>
+              <Link href={getLocaleLink('fr')} className="text-xs md:text-sm text-muted hover:text-ink transition-colors">
+                FR
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href={getLocaleLink('en')} className="text-xs md:text-sm text-muted hover:text-ink transition-colors">
+                EN
+              </Link>
+              <span className="text-xs text-muted">/</span>
+              <span className="text-xs md:text-sm font-medium text-ink">FR</span>
+            </>
+          )}
         </div>
 
         {/* Shop now button */}
@@ -78,7 +111,7 @@ export default function Navigation({ currentPage, onPageChange }: NavigationProp
           }`}
           style={currentPage === 'original' ? { background: 'var(--ink)', color: 'var(--cream)' } : {}}
         >
-          Original
+          {t('original')}
         </button>
         <button
           onClick={() => onPageChange('collective')}
@@ -89,8 +122,27 @@ export default function Navigation({ currentPage, onPageChange }: NavigationProp
           }`}
           style={currentPage === 'collective' ? { background: 'var(--ink)', color: 'var(--cream)' } : {}}
         >
-          Collective
+          {t('collective')}
         </button>
+        <div className="flex-1 flex gap-1 items-center justify-center px-3 py-2 rounded-full border border-border">
+          {locale === 'en' ? (
+            <>
+              <span className="text-xs font-medium text-ink">EN</span>
+              <span className="text-xs text-muted">/</span>
+              <Link href={getLocaleLink('fr')} className="text-xs text-muted hover:text-ink transition-colors">
+                FR
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link href={getLocaleLink('en')} className="text-xs text-muted hover:text-ink transition-colors">
+                EN
+              </Link>
+              <span className="text-xs text-muted">/</span>
+              <span className="text-xs font-medium text-ink">FR</span>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   )

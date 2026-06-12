@@ -1,18 +1,23 @@
+'use client'
+
+import { useTranslations } from 'next-intl'
+
 export default function CollectivePage() {
+  const t = useTranslations()
   return (
     <div style={{ paddingTop: '6rem' }}>
       {/* HERO */}
       <div className="bg-ink text-cream px-4 py-12 md:px-20 md:py-20 relative overflow-hidden">
         <div className="max-w-6xl mx-auto">
-          <p className="text-xs md:text-sm tracking-widest uppercase text-black/70 mb-4">AirPack Collective · For communities</p>
+          <p className="text-xs md:text-sm tracking-widest uppercase text-black/70 mb-4">{t('collective.hero.tagline')}</p>
           <h1 className="text-4xl md:text-5xl font-light leading-tight -tracking-wide mb-3 text-black">
-            <em className="font-medium not-italic text-black/90">Not another tote.</em> A useful bag for your community.
+            <em className="font-medium not-italic text-black/90">{t('collective.hero.subtitle')}</em> {t('collective.hero.title')}
           </h1>
           <p className="text-lg md:text-xl font-italic text-black/85 border-l-2 border-white/30 pl-3 mb-6">
-            Travel Light, Go Anywhere.
+            {t('collective.hero.slogan')}
           </p>
           <p className="text-base md:text-lg text-black/90 leading-relaxed mb-8 max-w-xl">
-            Create a co-branded AirPack for your members, students, clients, or participants. More practical than a tote. More useful than a goodie.
+            {t('collective.hero.description')}
           </p>
           <div className="flex gap-3 flex-wrap">
             <button className="btn-primary bg-cream text-ink text-sm md:text-base">Start a Collective Project</button>
@@ -161,7 +166,7 @@ export default function CollectivePage() {
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-light -tracking-wide mb-3 text-ink">Let&apos;s build your edition.</h2>
           <p className="text-base md:text-lg text-ink mb-2">Tell us about your community and we&apos;ll get back to you within 48h.</p>
-          <p className="text-sm md:text-base font-italic text-ink tracking-wide">Travel Light, Go Anywhere.</p>
+          <p className="text-sm md:text-base font-italic text-ink tracking-wide">{t('collective.hero.slogan')}</p>
         </div>
         <form className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
           <div className="flex flex-col gap-2">

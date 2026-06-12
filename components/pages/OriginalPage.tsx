@@ -1,6 +1,11 @@
+'use client'
+
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 
 export default function OriginalPage() {
+  const t = useTranslations()
+
   return (
     <div style={{ paddingTop: '6rem' }}>
       {/* HERO */}
@@ -8,19 +13,19 @@ export default function OriginalPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
           {/* Text content */}
           <div className="order-2 md:order-1 text-center md:text-left">
-            <p className="section-tag text-muted text-xs md:text-sm mb-4">AirPack Original · Handmade in Nepal</p>
+            <p className="section-tag text-muted text-xs md:text-sm mb-4">AirPack Original · {t('hero.tagline')}</p>
             <h1 className="text-3xl md:text-5xl font-light leading-tight -tracking-wide mb-3 text-ink">
               <em className="font-medium not-italic">Ultra-light</em><br />
               backpack.
             </h1>
             <p className="text-lg md:text-xl font-italic text-ink tracking-wide mb-6 border-l-2 border-border pl-3 inline-block">
-              Travel Light, Go Anywhere.
+              {t('hero.tagline')}
             </p>
             <p className="text-base md:text-lg text-ink leading-relaxed mb-8 max-w-md">
-              Foldable, water resistant, and MacBook-sized. Built for travel, work, gym, and day hikes.
+              {t('hero.description')}
             </p>
             <div className="flex gap-3 flex-wrap justify-center md:justify-start">
-              <button className="btn-primary text-sm md:text-base">Shop AirPack Original</button>
+              <button className="btn-primary text-sm md:text-base">{t('hero.cta')}</button>
             </div>
           </div>
 
@@ -43,21 +48,23 @@ export default function OriginalPage() {
 
       {/* USE CASES */}
       <div className="px-4 py-8 md:px-20 md:py-16 max-w-6xl mx-auto">
-        <p className="section-tag text-muted text-xs md:text-sm mb-8">Use cases</p>
+        <p className="section-tag text-muted text-xs md:text-sm mb-8">{t('useCases.title')}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border rounded-lg overflow-hidden">
-          {['Travel', 'Work & Study', 'Gym', 'Day Hike'].map((title, idx) => (
+          {[
+            { key: 'travel', icon: '✈️' },
+            { key: 'work', icon: '💼' },
+            { key: 'gym', icon: '🏋️' },
+            { key: 'hike', icon: '🥾' }
+          ].map((item, idx) => (
             <div
-              key={title}
+              key={item.key}
               className="bg-cream p-6 md:p-8 grid grid-cols-[auto_1fr] gap-4 items-start hover:bg-warm transition-colors cursor-pointer text-ink"
             >
               <span className="text-xs text-muted tracking-wider font-semibold pt-1 text-black">{String(idx + 1).padStart(2, '0')}</span>
               <div>
-                <h3 className="text-lg md:text-xl font-semibold mb-2 text-ink">{title}</h3>
+                <h3 className="text-lg md:text-xl font-semibold mb-2 text-ink">{t(`useCases.${item.key}`)}</h3>
                 <p className="text-sm md:text-base text-ink leading-relaxed mb-3">
-                  {title === 'Travel' && 'Keep it in your suitcase. Use it for city walks, day trips, and weekend escapes. Folds flat when not needed.'}
-                  {title === 'Work & Study' && 'Fits a 13/14-inch laptop and daily essentials without the bulk of a classic backpack.'}
-                  {title === 'Gym' && 'Light, compact, and easy to store in a locker or gym bag. No wasted space, no unnecessary weight.'}
-                  {title === 'Day Hike' && 'Built for full day hikes and outdoor adventures. Water resistant for changing mountain weather.'}
+                  {t(`useCases.${item.key}Desc`)}
                 </p>
               </div>
             </div>
@@ -67,29 +74,23 @@ export default function OriginalPage() {
 
       <div className="divider"></div>
 
-      {/* PRODUCT DETAILS */}
-      <div className="px-4 py-8 md:px-20 md:py-16 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
-      </div>
-
-      <div className="divider"></div>
-
       {/* FEATURES */}
       <div className="px-4 py-8 md:px-20 md:py-16 max-w-6xl mx-auto">
-        <p className="section-tag text-muted text-xs md:text-sm mb-8">Features</p>
+        <p className="section-tag text-muted text-xs md:text-sm mb-8">{t('features.title')}</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border rounded-lg overflow-hidden">
           {[
-            { icon: '💧', title: 'Water Resistant', desc: 'Keeps your gear dry in changing weather' },
-            { icon: '🎒', title: 'Compact Foldable', desc: 'Folds flat — fits anywhere' },
-            { icon: '📐', title: '12L Capacity', desc: 'Just the right size for daily essentials' },
-            { icon: '💻', title: 'MacBook Sized', desc: 'Fits 13–14" laptops perfectly' }
+            { icon: '💧', key: 'waterResistant' },
+            { icon: '🎒', key: 'compactFoldable' },
+            { icon: '📐', key: 'capacity' },
+            { icon: '💻', key: 'macbookSized' }
           ].map((feature) => (
             <div
-              key={feature.title}
+              key={feature.key}
               className="bg-cream p-6 md:p-8 flex flex-col gap-4 hover:bg-warm transition-colors cursor-pointer"
             >
               <span className="text-2xl">{feature.icon}</span>
-              <h3 className="text-lg md:text-xl font-semibold text-ink">{feature.title}</h3>
-              <p className="text-sm md:text-base text-ink leading-relaxed">{feature.desc}</p>
+              <h3 className="text-lg md:text-xl font-semibold text-ink">{t(`features.${feature.key}`)}</h3>
+              <p className="text-sm md:text-base text-ink leading-relaxed">{t(`features.${feature.key}Desc`)}</p>
             </div>
           ))}
         </div>
@@ -101,12 +102,12 @@ export default function OriginalPage() {
       <div className="bg-warm px-4 py-12 md:px-20 md:py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl font-light -tracking-wide mb-4 text-ink">Made by hand. Built for movement.</h2>
+            <h2 className="text-3xl md:text-4xl font-light -tracking-wide mb-4 text-ink">{t('origin.title')}</h2>
             <p className="text-base md:text-lg text-ink leading-relaxed mb-6">
-              Handmade in Nepal — inspired by the simplicity of mountain life and the rhythm of everyday movement. Compact, purposeful, and made to last.
+              {t('origin.description')}
             </p>
             <div className="flex flex-wrap gap-3">
-              {['Handmade in Nepal', 'High Quality Materials', 'Small Batch Production'].map((badge) => (
+              {[t('origin.fairTrade'), t('origin.ecoFriendly'), t('origin.smallBatch')].map((badge) => (
                 <div
                   key={badge}
                   className="text-xs md:text-sm px-4 py-2 border border-border rounded-full text-ink font-semibold bg-white/40"
@@ -139,8 +140,8 @@ export default function OriginalPage() {
           Join thousands of travelers who&apos;ve made AirPack their go-to backpack.
         </p>
         <div className="flex gap-3 justify-center flex-wrap md:flex-row">
-          <button className="btn-primary text-sm md:text-base">Shop AirPack Original</button>
-          <button className="btn-outline text-sm md:text-base">Learn more</button>
+          <button className="btn-primary text-sm md:text-base">{t('hero.cta')}</button>
+          <button className="btn-outline text-sm md:text-base">{t('hero.secondary')}</button>
         </div>
       </div>
     </div>
