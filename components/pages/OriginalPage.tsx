@@ -114,13 +114,37 @@ export default function OriginalPage() {
 
       <div className="divider"></div>
 
+      {/* FEATURES */}
+      <div className="px-4 py-8 md:px-20 md:py-16 max-w-6xl mx-auto">
+        <p className="section-tag text-muted text-xs md:text-sm mb-8">Features</p>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-border border border-border rounded-lg overflow-hidden">
+          {[
+            { icon: '💧', title: 'Water Resistant', desc: 'Keeps your gear dry in changing weather' },
+            { icon: '🎒', title: 'Compact Foldable', desc: 'Folds flat — fits anywhere' },
+            { icon: '📐', title: '12L Capacity', desc: 'Just the right size for daily essentials' },
+            { icon: '💻', title: 'MacBook Sized', desc: 'Fits 13–14" laptops perfectly' }
+          ].map((feature) => (
+            <div
+              key={feature.title}
+              className="bg-cream p-6 md:p-8 flex flex-col gap-4 hover:bg-warm transition-colors cursor-pointer"
+            >
+              <span className="text-2xl">{feature.icon}</span>
+              <h3 className="text-lg md:text-xl font-semibold text-ink">{feature.title}</h3>
+              <p className="text-sm md:text-base text-ink leading-relaxed">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="divider"></div>
+
       {/* ORIGIN */}
       <div className="bg-warm px-4 py-12 md:px-20 md:py-20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center">
           <div>
-            <h2 className="text-3xl md:text-4xl font-light -tracking-wide mb-4 text-ink">Handmade in Nepal</h2>
+            <h2 className="text-3xl md:text-4xl font-light -tracking-wide mb-4 text-ink">Made by hand. Built for movement.</h2>
             <p className="text-base md:text-lg text-ink leading-relaxed mb-6">
-              Each AirPack Original is carefully crafted by skilled artisans in Nepal using premium materials. Supporting local communities and ethical manufacturing practices.
+              Handmade in Nepal — inspired by the simplicity of mountain life and the rhythm of everyday movement. Compact, purposeful, and made to last.
             </p>
             <div className="flex flex-wrap gap-3">
               {['Fair Trade Certified', 'Eco-Friendly Materials', 'Small Batch Production'].map((badge) => (
