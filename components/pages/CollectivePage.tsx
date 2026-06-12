@@ -8,7 +8,7 @@ export default function CollectivePage() {
         tag="AirPack Collective · For communities"
         headline={
           <>
-            <em className="font-medium not-italic text-black/90">Not another tote.</em> A useful bag for your community.
+            <em className="font-medium not-italic text-white">Not another tote.</em> A useful bag for your community.
           </>
         }
         tagline="Travel Light, Go Anywhere."
