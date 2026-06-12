@@ -69,28 +69,6 @@ export default function OriginalPage() {
 
       {/* PRODUCT DETAILS */}
       <div className="px-4 py-8 md:px-20 md:py-16 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
-        <div>
-          <p className="section-tag text-muted text-xs md:text-sm mb-6">Available colors</p>
-          <div className="flex flex-col gap-4">
-            {[
-              { name: 'Khaki', color: '#7A8C5E', desc: 'Natural, versatile.' },
-              { name: 'Red', color: '#C8201A', desc: 'Bold, iconic.' },
-              { name: 'Navy', color: '#1E2D4A', desc: 'Classic, timeless.' },
-              { name: 'Black', color: '#1A1815', desc: 'Sleek, minimal.' }
-            ].map((c) => (
-              <div key={c.name} className="flex items-center gap-4">
-                <div
-                  className="w-12 h-12 rounded-full border-2 border-border flex-shrink-0"
-                  style={{ backgroundColor: c.color }}
-                ></div>
-                <div>
-                  <div className="text-lg md:text-xl font-semibold text-ink">{c.name}</div>
-                  <div className="text-sm md:text-base text-ink">{c.desc}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
 
       <div className="divider"></div>
