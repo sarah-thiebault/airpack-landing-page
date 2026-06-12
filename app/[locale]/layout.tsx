@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
-import { NextIntlClientProvider } from 'next-intl'
+import { I18nProvider } from '@/lib/i18n-context'
 import '../globals.css'
 
 const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
@@ -50,11 +50,12 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={`${inter.variable}`}>
       <body className="font-inter antialiased">
-        <NextIntlClientProvider messages={messages} locale={locale} defaultTranslationValues={{ em: (chunks) => `${chunks}` }}>
+        <I18nProvider messages={messages} locale={locale}>
           {children}
-        </NextIntlClientProvider>
+        </I18nProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )
 }
+
