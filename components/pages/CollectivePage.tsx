@@ -1,25 +1,23 @@
+import Header from '@/components/Header'
+
 export default function CollectivePage() {
   return (
     <div style={{ paddingTop: '6rem' }}>
       {/* HERO */}
-      <div className="bg-ink text-cream px-4 py-12 md:px-20 md:py-20 relative overflow-hidden">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-xs md:text-sm tracking-widest uppercase text-black/70 mb-4">AirPack Collective · For communities</p>
-          <h1 className="text-4xl md:text-5xl font-light leading-tight -tracking-wide mb-3 text-black">
-            <em className="font-medium not-italic text-black/90">Not another tote.</em> A useful bag for your community.
-          </h1>
-          <p className="text-lg md:text-xl font-italic text-black/85 border-l-2 border-white/30 pl-3 mb-6">
-            Travel Light, Go Anywhere.
-          </p>
-          <p className="text-base md:text-lg text-black/90 leading-relaxed mb-8 max-w-xl">
-            Create a co-branded AirPack for your members, students, clients, or participants. More practical than a tote. More useful than a goodie.
-          </p>
-          <div className="flex gap-3 flex-wrap">
-            <button className="btn-primary bg-cream text-ink text-sm md:text-base">Start a Collective Project</button>
-            <button className="btn-ghost text-sm md:text-base">Contact Us</button>
-          </div>
-        </div>
-      </div>
+      <Header
+        tag="AirPack Collective · For communities"
+        headline={
+          <>
+            <em className="font-medium not-italic text-white">Not another tote.</em> A useful bag for your community.
+          </>
+        }
+        tagline="Travel Light, Go Anywhere."
+        description="Create a co-branded AirPack for your members, students, clients, or participants. More practical than a tote. More useful than a goodie."
+        buttons={[
+          { label: 'Start a Collective Project', className: 'btn-primary bg-cream text-ink text-sm md:text-base' },
+          { label: 'Contact Us', className: 'btn-ghost text-sm md:text-base' }
+        ]}
+      />
 
       {/* WHY */}
       <div className="px-4 py-12 md:px-20 md:py-20 max-w-6xl mx-auto">
