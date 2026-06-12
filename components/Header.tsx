@@ -21,10 +21,10 @@ export default function Header({
   ]
 }: HeaderProps) {
   return (
-    <header className="bg-black text-white px-4 py-12 md:px-20 md:py-20 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto">
+    <header className="bg-black/90 text-white px-4 py-12 md:px-20 md:py-20 relative overflow-hidden">
+      <div className="max-w-6xl">
         <p className="text-xs md:text-sm tracking-widest uppercase text-white/70 mb-4">{tag}</p>
-        <h1 className="text-4xl md:text-5xl font-light leading-tight -tracking-wide mb-3 text-white text-left">
+        <h1 className="text-4xl md:text-5xl font-light leading-tight -tracking-wide mb-3 text-white">
           {headline}
         </h1>
         <p className="text-lg md:text-xl font-italic text-white/85 border-l-2 border-white/30 pl-3 mb-6">
