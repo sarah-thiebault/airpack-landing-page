@@ -106,7 +106,7 @@ export default function OriginalPage() {
               Handmade in Nepal — inspired by the simplicity of mountain life and the rhythm of everyday movement. Compact, purposeful, and made to last.
             </p>
             <div className="flex flex-wrap gap-3">
-              {['Fair Trade Certified', 'Eco-Friendly Materials', 'Small Batch Production'].map((badge) => (
+              {['Handmade in Nepal', 'High Quality Materials', 'Small Batch Production'].map((badge) => (
                 <div
                   key={badge}
                   className="text-xs md:text-sm px-4 py-2 border border-border rounded-full text-ink font-semibold bg-white/40"
