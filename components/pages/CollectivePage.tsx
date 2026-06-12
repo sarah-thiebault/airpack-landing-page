@@ -51,10 +51,10 @@ export default function CollectivePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* OPTION 1 */}
           <div className="border border-border rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
-            <div className="p-6 md:p-8 bg-khaki border-b border-border">
-              <p className="text-xs md:text-sm tracking-widest uppercase text-black/70 mb-2">Best for associations & communities</p>
-              <h3 className="text-2xl md:text-3xl font-semibold text-black">Option 1</h3>
-              <p className="text-sm md:text-base mt-2 text-black/75">Pre-order</p>
+            <div className="p-6 md:p-8 bg-[#C8201A] border-b border-border">
+              <p className="text-xs md:text-sm tracking-widest uppercase text-white/70 mb-2">Best for associations & communities</p>
+              <h3 className="text-2xl md:text-3xl font-semibold text-white">Option 1</h3>
+              <p className="text-sm md:text-base mt-2 text-white/75">Pre-order</p>
             </div>
             <div className="p-6 md:p-8 bg-cream">
               <div className="space-y-3 mb-8">
@@ -77,9 +77,9 @@ export default function CollectivePage() {
 
           {/* OPTION 2 */}
           <div className="border border-border rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
-            <div className="p-6 md:p-8 bg-warm border-b border-border">
+            <div className="p-6 md:p-8 bg-warm border-b border-border bg-[#7A8C5E]">
               <p className="text-xs md:text-sm tracking-widest uppercase text-muted mb-2">Best for studios, gyms & retailers</p>
-              <h3 className="text-2xl md:text-3xl font-semibold text-ink">Option 2</h3>
+              <h3 className="text-2xl md:text-3xl font-semibold text-ink text-white">Option 2</h3>
               <p className="text-sm md:text-base mt-2 text-muted">Wholesale</p>
             </div>
             <div className="p-6 md:p-8 bg-cream">
@@ -104,9 +104,9 @@ export default function CollectivePage() {
           {/* OPTION 3 */}
           <div className="border border-border rounded-xl overflow-hidden hover:shadow-lg transition-shadow">
             <div className="p-6 md:p-8 bg-slate-700 border-b border-border">
-              <p className="text-xs md:text-sm tracking-widest uppercase text-black/70 mb-2">Best for retreats, events & schools</p>
-              <h3 className="text-2xl md:text-3xl font-semibold text-black">Option 3</h3>
-              <p className="text-sm md:text-base mt-2 text-black/75">Member Gift</p>
+              <p className="text-xs md:text-sm tracking-widest uppercase text-white/70 mb-2">Best for retreats, events & schools</p>
+              <h3 className="text-2xl md:text-3xl font-semibold text-white">Option 3</h3>
+              <p className="text-sm md:text-base mt-2 text-white/75">Member Gift</p>
             </div>
             <div className="p-6 md:p-8 bg-cream">
               <p className="text-sm md:text-base text-ink leading-relaxed mb-8">A thoughtful, practical welcome gift for any community moment.</p>
