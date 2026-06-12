@@ -16,7 +16,7 @@ export default function CollectivePage() {
           </p>
           <div className="flex gap-3 flex-wrap">
             <button className="btn-primary bg-cream text-ink text-sm md:text-base">Start a Collective Project</button>
-            <button className="btn-ghost text-sm md:text-base">Learn more</button>
+            <button className="btn-ghost text-sm md:text-base">Contact Us</button>
           </div>
         </div>
       </div>
@@ -71,7 +71,7 @@ export default function CollectivePage() {
                   <span className="font-semibold text-ink">20 orders</span>
                 </div>
               </div>
-              <button className="btn-primary w-full text-sm md:text-base">Learn more</button>
+              <button className="btn-primary w-full text-sm md:text-base">Contact Us</button>
             </div>
           </div>
 
@@ -97,7 +97,7 @@ export default function CollectivePage() {
                   <span className="font-semibold text-ink">€20 / unit</span>
                 </div>
               </div>
-              <button className="btn-primary w-full text-sm md:text-base">Learn more</button>
+              <button className="btn-primary w-full text-sm md:text-base">Contact Us</button>
             </div>
           </div>
 
@@ -117,7 +117,7 @@ export default function CollectivePage() {
                 <p className="text-sm md:text-base text-ink">• Yoga teacher training kit</p>
                 <p className="text-sm md:text-base text-ink">• Company offsite bag</p>
               </div>
-              <button className="btn-primary w-full text-sm md:text-base">Learn more</button>
+              <button className="btn-primary w-full text-sm md:text-base">Contact Us</button>
             </div>
           </div>
         </div>

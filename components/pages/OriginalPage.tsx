@@ -49,9 +49,9 @@ export default function OriginalPage() {
           {['Travel', 'Work & Study', 'Gym', 'Day Hike'].map((title, idx) => (
             <div
               key={title}
-              className="bg-cream p-6 md:p-8 grid grid-cols-[auto_1fr] gap-4 items-start hover:bg-warm transition-colors cursor-pointer"
+              className="bg-cream p-6 md:p-8 grid grid-cols-[auto_1fr] gap-4 items-start hover:bg-warm transition-colors cursor-pointer text-ink"
             >
-              <span className="text-xs text-muted tracking-wider font-semibold pt-1">{String(idx + 1).padStart(2, '0')}</span>
+              <span className="text-xs text-muted tracking-wider font-semibold pt-1 text-black">{String(idx + 1).padStart(2, '0')}</span>
               <div>
                 <h3 className="text-lg md:text-xl font-semibold mb-2 text-ink">{title}</h3>
                 <p className="text-sm md:text-base text-ink leading-relaxed mb-3">
@@ -70,24 +70,6 @@ export default function OriginalPage() {
 
       {/* PRODUCT DETAILS */}
       <div className="px-4 py-8 md:px-20 md:py-16 max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-start">
-        <div>
-          <p className="section-tag text-muted text-xs md:text-sm mb-6">Product details</p>
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border rounded-lg overflow-hidden">
-            {[
-              { label: 'Capacity', value: '12L' },
-              { label: 'Laptop fit', value: '13–14"' },
-              { label: 'Format', value: 'Foldable' },
-              { label: 'Protection', value: 'Water resistant' },
-              { label: 'Origin', value: 'Nepal' },
-              { label: 'Price', value: '€30–€50' }
-            ].map((item) => (
-              <div key={item.label} className="bg-cream p-4 md:p-6 flex flex-col gap-2">
-                <span className="text-xs md:text-sm tracking-wide uppercase text-muted font-semibold">{item.label}</span>
-                <span className="text-xl md:text-2xl font-semibold text-ink">{item.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
         <div>
           <p className="section-tag text-muted text-xs md:text-sm mb-6">Available colors</p>
           <div className="flex flex-col gap-4">
