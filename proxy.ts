@@ -3,7 +3,7 @@ import createMiddleware from 'next-intl/middleware'
 export default createMiddleware({
   locales: ['en', 'fr'],
   defaultLocale: 'en',
-  localePrefix: 'as-needed',
+  localePrefix: 'always',
 })
 
 export const config = {
@@ -11,3 +11,4 @@ export const config = {
     '/((?!_next|_vercel|.*\\..*).*)',
   ],
 }
+

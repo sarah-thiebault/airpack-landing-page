@@ -2,7 +2,6 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import { NextIntlClientProvider } from 'next-intl'
-import { getMessages } from 'next-intl/server'
 import './globals.css'
 
 const inter = Inter({ variable: '--font-inter', subsets: ['latin'] })
@@ -38,12 +37,18 @@ export default async function RootLayout({
   params: Promise<{ locale: string }>
 }>) {
   const { locale } = await params
-  const messages = await getMessages()
+  let messages: any = {}
+  
+  try {
+    messages = (await import(`../public/locales/${locale}.json`)).default
+  } catch (error) {
+    console.error(`[v0] Failed to load messages for locale: ${locale}`, error)
+  }
 
   return (
     <html lang={locale} className={`${inter.variable}`}>
       <body className="font-inter antialiased">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={messages} locale={locale}>
           {children}
         </NextIntlClientProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
